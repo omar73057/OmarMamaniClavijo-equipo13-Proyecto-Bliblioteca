@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+
+{% block title %}Gestión de Alquileres - Administración{% endblock %}
+
+{% block content %}
+<div class="min-h-[85vh] bg-slate-200 py-10 px-4 -mx-4 -my-6">
+    <div class="max-w-7xl mx-auto">
+        
+        <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+            <div>
+                <h1 class="text-3xl font-extrabold text-slate-800">
+                    Control de Alquileres <span class="text-blue-600">.</span>
+                </h1>
+                <p class="text-slate-600 mt-1 font-medium">Historial completo de préstamos, devoluciones y multas.</p>
+            </div>
+            
+            <div class="bg-slate-300/50 px-4 py-2 rounded-lg border border-slate-300 text-slate-600 text-sm font-bold flex items-center gap-2">
+                <i class="fas fa-info-circle"></i>
+                <span>Las multas se calculan automáticamente</span>
+            </div>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl shadow-2xl border border-slate-300 overflow-hidden">
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-200 border-b border-slate-300">
+                            <th class="px-6 py-4 text-xs font-extrabold text-slate-600 uppercase tracking-wider">
+                                Ticket / Socio
+                            </th>
+                            <th class="px-6 py-4 text-xs font-extrabold text-slate-600 uppercase tracking-wider">
+                                Material Prestado
+                            </th>
+                            <th class="px-6 py-4 text-xs font-extrabold text-slate-600 uppercase tracking-wider">
+                                Fechas
+                            </th>
+                            <th class="px-6 py-4 text-xs font-extrabold text-slate-600 uppercase tracking-wider text-center">
+                                Estado
+                            </th>
+                            <th class="px-6 py-4 text-xs font-extrabold text-slate-600 uppercase tracking-wider text-center">
+                                Multa
+                            </th>
+                            <th class="px-6 py-4 text-xs font-extrabold text-slate-600 uppercase tracking-wider text-right">
+                                Acciones
+                            </th>
+                        </tr>
+                    </thead>
+                    
+                    <tbody class="divide-y divide-slate-200">
+                        {% for alquiler in alquileres %}
+                        <tr class="hover:bg-blue-100/50 even:bg-slate-100 transition duration-150 group">
+                            
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="flex items-center gap-3">
+                                    <span class="px-2 py-1 rounded bg-slate-300 text-slate-700 text-xs font-mono font-bold border border-slate-400">
+                                        #{{ alquiler.id }}
+                                    </span>
+                                    <div>
+                                        <div class="text-sm font-bold text-slate-800">{{ alquiler.socio.nombre }}</div>
+                                        <div class="text-xs text-slate-500">CI: {{ alquiler.socio.ci }}</div>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-box text-slate-400"></i>
+                                    <span class="text-sm font-medium text-slate-700">{{ alquiler.material.nombre }}</span>
+                                </div>
+                                {% if alquiler.condicion %}
+                                    <span class="text-xs text-slate-500 block mt-1">
+                                        Devuelto como: <strong>{{ alquiler.condicion.nombre }}</strong>
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="flex flex-col text-xs gap-1">
+                                    <div class="text-green-700 font-medium">
+                                        <i class="fas fa-arrow-up mr-1"></i> {{ alquiler.fecha_prestamo|date:"d M, Y" }}
+                                    </div>
+                                    {% if alquiler.fecha_devolucion %}
+                                        <div class="text-blue-700 font-medium">
+                                            <i class="fas fa-arrow-down mr-1"></i> {{ alquiler.fecha_devolucion|date:"d M, Y" }}
+                                        </div>
+                                    {% else %}
+                                        <div class="text-slate-400 italic">
+                                            <i class="fas fa-clock mr-1"></i> Pendiente
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </td>
+
+                            <td class="px-6 py-4 whitespace-nowrap text-center">
+                                {% if alquiler.estado == 'Mora' %}
+                                    <span class="px-3 py-1 inline-flex text-xs leading-5 font-bold rounded-full bg-red-200 text-red-800 border border-red-300 animate-pulse">
+                                        <i class="fas fa-exclamation-triangle mr-1 mt-0.5"></i> MORA
+                                    </span>
+                                {% elif alquiler.estado == 'Devuelto' %}
+                                    <span class="px-3 py-1 inline-flex text-xs leading-5 font-bold rounded-full bg-slate-200 text-slate-600 border border-slate-300">
+                                        DEVUELTO
+                                    </span>
+                                {% else %}
+                                    <span class="px-3 py-1 inline-flex text-xs leading-5 font-bold rounded-full bg-blue-200 text-blue-800 border border-blue-300">
+                                        PRESTADO
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td class="px-6 py-4 whitespace-nowrap text-center">
+                                {% if alquiler.multa > 0 %}
+                                    <span class="text-red-600 font-extrabold bg-red-50 px-2 py-1 rounded border border-red-100">
+                                        ${{ alquiler.multa }}
+                                    </span>
+                                {% else %}
+                                    <span class="text-slate-400 text-xs">--</span>
+                                {% endif %}
+                            </td>
+
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                <div class="flex items-center justify-end gap-2">
+                                    <a href="{% url 'editar_alquiler' alquiler.id %}" class="group p-2 bg-yellow-100 hover:bg-yellow-200 text-yellow-700 rounded-lg transition shadow-sm border border-yellow-200" title="Editar / Gestionar">
+                                        <i class="fas fa-pen group-hover:scale-110 transition-transform"></i>
+                                    </a>
+                                    <a href="{% url 'eliminar_alquiler' alquiler.id %}" class="group p-2 bg-red-100 hover:bg-red-200 text-red-700 rounded-lg transition shadow-sm border border-red-200" title="Eliminar Registro">
+                                        <i class="fas fa-trash-alt group-hover:scale-110 transition-transform"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="px-6 py-16 text-center text-slate-500">
+                                <div class="flex flex-col items-center justify-center">
+                                    <div class="bg-slate-200 p-6 rounded-full mb-4 shadow-inner">
+                                        <i class="fas fa-clipboard-list text-4xl text-slate-400"></i>
+                                    </div>
+                                    <h3 class="text-lg font-bold text-slate-700">Sin Movimientos</h3>
+                                    <p class="text-sm text-slate-500">No hay registros de alquileres en el sistema.</p>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="bg-slate-200 px-6 py-4 border-t border-slate-300 flex items-center justify-between text-xs text-slate-600 font-medium">
+                <span>Total: {{ alquileres|length }} transacciones</span>
+                <div class="flex gap-4">
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blue-500"></span> Activos</span>
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-500"></span> Con Mora</span>
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-500"></span> Histórico</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8">
+            <a href="{% url 'dashboard' %}" class="inline-flex items-center text-slate-600 hover:text-blue-700 font-bold transition duration-200">
+                <i class="fas fa-arrow-left mr-2"></i> Volver al Dashboard
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

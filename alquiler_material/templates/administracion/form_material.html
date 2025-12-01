@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if form.instance.pk %}Editar{% else %}Nuevo{% endif %} Material - Administración
+{% endblock %}
+
+{% block content %}
+<div class="min-h-[85vh] flex items-center justify-center py-10 bg-slate-200">
+
+    <div class="w-full max-w-4xl bg-gradient-to-b from-slate-800 to-slate-900 rounded-2xl p-8 md:p-12 text-white shadow-2xl relative overflow-hidden border border-slate-700">
+        
+        <div class="absolute top-0 right-0 w-40 h-40 bg-blue-600 rounded-bl-full opacity-10 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-32 h-32 bg-yellow-500 rounded-tr-full opacity-10 pointer-events-none"></div>
+
+        <div class="relative z-10">
+            
+            <div class="mb-8 border-b border-white/10 pb-6">
+                <h2 class="text-3xl font-bold mb-2 flex items-center gap-3 text-white">
+                    {% if form.instance.pk %}
+                        <i class="fas fa-edit text-yellow-400"></i> Editar Material
+                    {% else %}
+                        <i class="fas fa-box-open text-yellow-400"></i> Nuevo Material
+                    {% endif %}
+                </h2>
+                <p class="text-slate-400 text-sm font-medium">
+                    {% if form.instance.pk %}
+                        Modificando ficha técnica: <span class="text-blue-300 font-mono">{{ form.instance.nombre }}</span>
+                    {% else %}
+                        Registrando nuevo activo en el sistema de inventario.
+                    {% endif %}
+                </p>
+            </div>
+
+            {% if form.errors %}
+                <div class="mb-8 p-4 bg-red-500/10 border border-red-500/50 text-red-200 rounded-xl backdrop-blur-sm">
+                    <h4 class="font-bold flex items-center gap-2 text-red-400"><i class="fas fa-exclamation-triangle"></i> Error en el formulario:</h4>
+                    <ul class="mt-2 list-disc list-inside text-sm opacity-80">
+                        {% for field in form %}
+                            {% for error in field.errors %}
+                                <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+                            {% endfor %}
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+
+            <form method="POST" class="space-y-8">
+                {% csrf_token %}
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-bold text-yellow-400 uppercase tracking-widest mb-2">Nombre del Material</label>
+                        <div class="relative group">
+                            <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400 group-focus-within:text-blue-400 transition">
+                                <i class="fas fa-dumbbell"></i>
+                            </span>
+                            <input type="text" name="nombre" value="{{ form.nombre.value|default_if_none:'' }}" required
+                                class="w-full pl-12 pr-4 py-3.5 rounded-xl border border-white/10 bg-white/5 text-white placeholder-slate-500 focus:bg-white/10 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/50 outline-none transition shadow-inner font-bold"
+                                placeholder="Ej. Balón de Futsal #4">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-yellow-400 uppercase tracking-widest mb-2">Stock Inicial</label>
+                        <div class="relative group">
+                            <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400 group-focus-within:text-yellow-400 transition">
+                                <i class="fas fa-sort-numeric-up-alt"></i>
+                            </span>
+                            <input type="number" name="cantidad" value="{{ form.cantidad.value|default_if_none:'1' }}" required min="0"
+                                class="w-full pl-12 pr-4 py-3.5 rounded-xl border border-white/10 bg-white/5 text-white placeholder-slate-500 focus:bg-white/10 focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/50 outline-none transition shadow-inner font-bold font-mono"
+                                placeholder="0">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <div>
+                        <label class="block text-xs font-bold text-yellow-400 uppercase tracking-widest mb-2">Condición Física</label>
+                        <div class="relative group">
+                            <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400 pointer-events-none group-focus-within:text-blue-400">
+                                <i class="fas fa-heartbeat"></i>
+                            </span>
+                            <select name="condicion" class="w-full pl-12 pr-10 py-3.5 rounded-xl border border-white/10 bg-white/5 text-white focus:bg-white/10 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/50 outline-none transition shadow-inner appearance-none cursor-pointer">
+                                {% for choice in form.condicion.field.queryset %}
+                                    <option value="{{ choice.pk }}" class="bg-slate-800 text-white" {% if form.condicion.value == choice.pk %}selected{% endif %}>
+                                        {{ choice.nombre }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            <span class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-500 pointer-events-none">
+                                <i class="fas fa-chevron-down text-xs"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Descripción / Notas</label>
+                        <div class="relative group">
+                            <span class="absolute top-4 left-4 text-slate-500 group-focus-within:text-blue-400 transition">
+                                <i class="fas fa-align-left"></i>
+                            </span>
+                            <textarea name="descripcion" rows="3"
+                                class="w-full pl-12 pr-4 py-3.5 rounded-xl border border-white/10 bg-white/5 text-white placeholder-slate-500 focus:bg-white/10 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/50 outline-none transition shadow-inner resize-none"
+                                placeholder="Detalles técnicos, marca, color, observaciones...">{{ form.descripcion.value|default_if_none:'' }}</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6 flex flex-col-reverse md:flex-row items-center gap-4 mt-4 border-t border-white/10">
+                    
+                    <a href="{% url 'lista_materiales_admin' %}" 
+                        class="w-full md:w-auto px-8 py-3.5 rounded-xl border border-white/20 text-slate-300 font-bold text-center hover:bg-white/10 hover:text-white transition uppercase text-xs tracking-wider">
+                        Cancelar
+                    </a>
+                    
+                    <button type="submit" 
+                            class="w-full md:flex-grow bg-blue-600 hover:bg-blue-500 text-white font-extrabold py-3.5 px-6 rounded-xl shadow-lg shadow-blue-900/50 hover:shadow-blue-500/40 transition transform hover:-translate-y-0.5 flex justify-center items-center gap-3 uppercase text-xs tracking-wider">
+                        <i class="fas fa-save text-lg text-yellow-300"></i>
+                        <span>Guardar en Inventario</span>
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

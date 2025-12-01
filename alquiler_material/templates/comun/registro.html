@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+
+{% block title %}Registrarse - Biblioteca Deportiva{% endblock %}
+
+{% block content %}
+<div class="flex flex-col md:flex-row bg-slate-200 rounded-2xl shadow-2xl overflow-hidden max-w-6xl mx-auto my-4 min-h-[700px]">
+
+    <div class="hidden md:block w-1/2 bg-cover bg-center relative"
+         style="background-image: url('https://images.unsplash.com/photo-1517649763962-0c623066013b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+        
+        <div class="absolute inset-0 bg-gradient-to-b from-blue-900/80 to-slate-900/90 flex flex-col justify-between p-12 text-white">
+            <div>
+                <h3 class="text-4xl font-extrabold mb-4 drop-shadow-md">Únete al Equipo</h3>
+                <p class="text-blue-100 text-lg opacity-90">Accede al mejor equipamiento deportivo para tu entrenamiento.</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="flex items-center gap-4 bg-white/10 p-4 rounded-xl backdrop-blur-md border border-white/10 shadow-lg">
+                    <div class="p-3 bg-yellow-500 rounded-lg text-blue-900 shadow-inner">
+                        <i class="fas fa-bolt text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-white">Registro Instantáneo</p>
+                        <p class="text-xs text-gray-300">Empieza a reservar hoy mismo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="w-full md:w-1/2 relative bg-gradient-to-br from-slate-100 to-slate-200">
+        
+        <div class="absolute top-0 right-0 w-40 h-40 bg-blue-200 rounded-bl-full opacity-20 z-0"></div>
+        <div class="absolute bottom-0 left-0 w-32 h-32 bg-yellow-400 rounded-tr-full opacity-10 z-0"></div>
+
+        <div class="relative z-10 h-full p-8 md:p-12 flex flex-col justify-center">
+            
+            <div class="max-w-lg mx-auto w-full">
+                <h2 class="text-3xl font-bold text-slate-800 mb-2 flex items-center gap-2">
+                    Crear Cuenta <span class="text-blue-600">.</span>
+                </h2>
+                <p class="text-slate-500 mb-8 text-sm font-medium">Completa el formulario para ser socio.</p>
+
+                <form method="post" class="space-y-5">
+                    {% csrf_token %}
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-600 mb-1 uppercase tracking-wider">Nombre</label>
+                            <div class="relative group">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 group-focus-within:text-blue-600 transition">
+                                    <i class="fas fa-id-card"></i>
+                                </span>
+                                <input type="text" name="nombre" required 
+                                    class="w-full pl-10 pr-3 py-3 rounded-xl border border-slate-300 bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-200 transition outline-none text-slate-700 shadow-sm text-sm placeholder-slate-400"
+                                    placeholder="Tu nombre completo">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-600 mb-1 uppercase tracking-wider">C.I. / DNI</label>
+                            <div class="relative group">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 group-focus-within:text-blue-600 transition">
+                                    <i class="fas fa-fingerprint"></i>
+                                </span>
+                                <input type="text" name="ci" required 
+                                    class="w-full pl-10 pr-3 py-3 rounded-xl border border-slate-300 bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-200 transition outline-none text-slate-700 shadow-sm text-sm placeholder-slate-400"
+                                    placeholder="Nro. Documento">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-600 mb-1 uppercase tracking-wider">Usuario</label>
+                        <div class="relative group">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 group-focus-within:text-blue-600 transition">
+                                <i class="fas fa-user"></i>
+                            </span>
+                            <input type="text" name="username" required 
+                                class="w-full pl-10 pr-3 py-3 rounded-xl border border-slate-300 bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-200 transition outline-none text-slate-700 shadow-sm text-sm placeholder-slate-400"
+                                placeholder="Elige tu usuario">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-600 mb-1 uppercase tracking-wider">Contraseña</label>
+                        <div class="relative group">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 group-focus-within:text-blue-600 transition">
+                                <i class="fas fa-lock"></i>
+                            </span>
+                            <input type="password" name="password" required 
+                                class="w-full pl-10 pr-3 py-3 rounded-xl border border-slate-300 bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-200 transition outline-none text-slate-700 shadow-sm text-sm placeholder-slate-400"
+                                placeholder="••••••••">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-600 mb-1 uppercase tracking-wider">Teléfono</label>
+                            <div class="relative group">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 group-focus-within:text-blue-600 transition">
+                                    <i class="fas fa-phone"></i>
+                                </span>
+                                <input type="text" name="telefono" 
+                                    class="w-full pl-10 pr-3 py-3 rounded-xl border border-slate-300 bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-200 transition outline-none text-slate-700 shadow-sm text-sm placeholder-slate-400"
+                                    placeholder="Opcional">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-600 mb-1 uppercase tracking-wider">Dirección</label>
+                            <div class="relative group">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 group-focus-within:text-blue-600 transition">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </span>
+                                <input type="text" name="direccion" 
+                                    class="w-full pl-10 pr-3 py-3 rounded-xl border border-slate-300 bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-200 transition outline-none text-slate-700 shadow-sm text-sm placeholder-slate-400"
+                                    placeholder="Opcional">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" 
+                        class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-4 px-4 rounded-xl shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5 duration-200 flex justify-center items-center gap-2 mt-6">
+                        <span>Registrarse Ahora</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <div class="my-6 text-center border-t border-slate-300 pt-6">
+                    <p class="text-sm text-slate-500">¿Ya eres parte del club?</p>
+                    <a href="{% url 'login' %}" 
+                        class="inline-block mt-1 text-blue-700 font-bold hover:text-yellow-600 transition">
+                        Inicia Sesión aquí
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

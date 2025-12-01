@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block title %}Directorio de Socios - Administración{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto">
+    
+    <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+        <div>
+            <h1 class="text-3xl font-extrabold text-slate-800">
+                Directorio de Socios <span class="text-green-500">.</span>
+            </h1>
+            <p class="text-slate-500 mt-1">Gestiona los usuarios registrados y su información.</p>
+        </div>
+        
+        <a href="{% url 'crear_socio' %}" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl shadow-lg hover:shadow-blue-500/30 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+            <i class="fas fa-user-plus"></i>
+            <span>Nuevo Socio</span>
+        </a>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+        
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-slate-50 border-b border-slate-200">
+                        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                            Socio / Usuario
+                        </th>
+                        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                            C.I. / Documento
+                        </th>
+                        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">
+                            Contacto
+                        </th>
+                        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">
+                            Acciones
+                        </th>
+                    </tr>
+                </thead>
+                
+                <tbody class="divide-y divide-slate-100">
+                    {% for socio in socios %}
+                    <tr class="hover:bg-blue-50/50 transition duration-150">
+                        
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0 h-10 w-10">
+                                    <img class="h-10 w-10 rounded-full object-cover border-2 border-white shadow-sm" 
+                                         src="https://ui-avatars.com/api/?name={{ socio.nombre }}&background=random&color=fff&size=128" 
+                                         alt="{{ socio.nombre }}">
+                                </div>
+                                <div class="ml-4">
+                                    <div class="text-sm font-bold text-slate-800">{{ socio.nombre }}</div>
+                                    <div class="text-xs text-slate-500 flex items-center gap-1">
+                                        <i class="fas fa-user text-slate-400"></i> {{ socio.user.username }}
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                                {{ socio.ci }}
+                            </span>
+                        </td>
+
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-slate-600">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <i class="fas fa-phone text-slate-400 text-xs"></i> 
+                                    <span>{{ socio.telefono|default:"Sin teléfono" }}</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-map-marker-alt text-slate-400 text-xs"></i> 
+                                    <span class="truncate max-w-[150px]" title="{{ socio.direccion }}">{{ socio.direccion|default:"Sin dirección" }}</span>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                            <div class="flex items-center justify-end gap-2">
+                                <a href="{% url 'editar_socio' socio.pk %}" class="group p-2 bg-yellow-100 hover:bg-yellow-200 text-yellow-600 rounded-lg transition" title="Editar">
+                                    <i class="fas fa-pen group-hover:scale-110 transition-transform"></i>
+                                </a>
+                                <a href="{% url 'eliminar_socio' socio.pk %}" class="group p-2 bg-red-100 hover:bg-red-200 text-red-600 rounded-lg transition" title="Eliminar">
+                                    <i class="fas fa-trash-alt group-hover:scale-110 transition-transform"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="px-6 py-12 text-center text-slate-500">
+                            <div class="flex flex-col items-center">
+                                <div class="bg-slate-100 p-4 rounded-full mb-3">
+                                    <i class="fas fa-users-slash text-2xl text-slate-400"></i>
+                                </div>
+                                <p class="text-lg font-medium">No hay socios registrados</p>
+                                <p class="text-sm">Comienza agregando uno nuevo.</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+            <span>Mostrando {{ socios|length }} registros</span>
+            <div class="flex gap-1">
+                <button class="px-2 py-1 bg-white border border-slate-300 rounded hover:bg-slate-100" disabled>&laquo;</button>
+                <button class="px-2 py-1 bg-white border border-slate-300 rounded hover:bg-slate-100" disabled>&raquo;</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-6">
+        <a href="{% url 'dashboard' %}" class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium transition">
+            <i class="fas fa-arrow-left mr-2"></i> Volver al Dashboard
+        </a>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+
+{% block title %}Panel de Administración - Biblioteca Deportiva{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto">
+    
+    <div class="mb-8 flex flex-col md:flex-row justify-between items-center">
+        <div>
+            <h1 class="text-3xl font-extrabold text-slate-800">
+                Dashboard <span class="text-yellow-500">.</span>
+            </h1>
+            <p class="text-slate-500 mt-1 font-medium">Visión general del estado del sistema.</p>
+        </div>
+        <div class="mt-4 md:mt-0 bg-slate-200 px-5 py-2 rounded-full shadow-sm border border-slate-300 text-sm text-slate-700 font-bold flex items-center">
+            <i class="fas fa-calendar-alt mr-2 text-blue-600"></i> Hoy es {% now "d de F, Y" %}
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+        
+        <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl border-t-4 border-blue-500 flex items-center justify-between transform transition duration-300 hover:-translate-y-1">
+            <div>
+                <p class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Préstamos Activos</p>
+                <p class="text-4xl font-extrabold text-slate-800 mt-2">{{ alquileres_activos }}</p>
+            </div>
+            <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 shadow-sm">
+                <i class="fas fa-hand-holding-box text-xl"></i>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl border-t-4 border-red-500 flex items-center justify-between transform transition duration-300 hover:-translate-y-1">
+            <div>
+                <p class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">En Mora</p>
+                <p class="text-4xl font-extrabold text-red-600 mt-2">{{ en_mora }}</p>
+            </div>
+            <div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center text-red-600 shadow-sm animate-pulse">
+                <i class="fas fa-exclamation-triangle text-xl"></i>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl border-t-4 border-green-500 flex items-center justify-between transform transition duration-300 hover:-translate-y-1">
+            <div>
+                <p class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Socios</p>
+                <p class="text-4xl font-extrabold text-slate-800 mt-2">{{ total_socios }}</p>
+            </div>
+            <div class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center text-green-600 shadow-sm">
+                <i class="fas fa-users text-xl"></i>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl border-t-4 border-yellow-500 flex items-center justify-between transform transition duration-300 hover:-translate-y-1">
+            <div>
+                <p class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Materiales</p>
+                <p class="text-4xl font-extrabold text-slate-800 mt-2">{{ total_materiales }}</p>
+            </div>
+            <div class="w-12 h-12 bg-yellow-50 rounded-xl flex items-center justify-center text-yellow-600 shadow-sm">
+                <i class="fas fa-boxes text-xl"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="lg:col-span-2">
+            <h3 class="text-xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                <span class="w-8 h-8 bg-slate-200 rounded-lg flex items-center justify-center text-slate-600"><i class="fas fa-rocket text-sm"></i></span>
+                Acciones Rápidas
+            </h3>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                
+                <a href="{% url 'lista_alquileres' %}" class="group p-6 bg-slate-50 hover:bg-white rounded-2xl shadow-sm hover:shadow-md border border-slate-200 hover:border-blue-400 transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute right-[-10px] top-[-10px] opacity-5 group-hover:opacity-10 transition-opacity transform rotate-12">
+                        <i class="fas fa-clipboard-check text-8xl text-blue-600"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h4 class="font-bold text-lg text-slate-800 group-hover:text-blue-600 transition-colors">Gestionar Alquileres</h4>
+                        <p class="text-xs text-slate-500 mt-2 font-medium">Ver préstamos, registrar devoluciones y aplicar multas.</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'lista_socios' %}" class="group p-6 bg-slate-50 hover:bg-white rounded-2xl shadow-sm hover:shadow-md border border-slate-200 hover:border-green-400 transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute right-[-10px] top-[-10px] opacity-5 group-hover:opacity-10 transition-opacity transform rotate-12">
+                        <i class="fas fa-user-friends text-8xl text-green-600"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center text-green-600 mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                        <h4 class="font-bold text-lg text-slate-800 group-hover:text-green-600 transition-colors">Directorio de Socios</h4>
+                        <p class="text-xs text-slate-500 mt-2 font-medium">Registrar usuarios, editar datos y gestionar accesos.</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'lista_materiales_admin' %}" class="group p-6 bg-slate-50 hover:bg-white rounded-2xl shadow-sm hover:shadow-md border border-slate-200 hover:border-yellow-400 transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute right-[-10px] top-[-10px] opacity-5 group-hover:opacity-10 transition-opacity transform rotate-12">
+                        <i class="fas fa-dumbbell text-8xl text-yellow-600"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center text-yellow-600 mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <h4 class="font-bold text-lg text-slate-800 group-hover:text-yellow-600 transition-colors">Inventario</h4>
+                        <p class="text-xs text-slate-500 mt-2 font-medium">Agregar equipamiento y ajustar stock disponible.</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'lista_condiciones' %}" class="group p-6 bg-slate-50 hover:bg-white rounded-2xl shadow-sm hover:shadow-md border border-slate-200 hover:border-purple-400 transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute right-[-10px] top-[-10px] opacity-5 group-hover:opacity-10 transition-opacity transform rotate-12">
+                        <i class="fas fa-cogs text-8xl text-purple-600"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600 mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h4 class="font-bold text-lg text-slate-800 group-hover:text-purple-600 transition-colors">Configuración</h4>
+                        <p class="text-xs text-slate-500 mt-2 font-medium">Editar estados del material (Nuevo, Bueno, Dañado).</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="bg-gradient-to-b from-slate-800 to-slate-900 rounded-2xl p-8 text-white flex flex-col justify-between shadow-2xl relative overflow-hidden">
+            
+            <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500 rounded-bl-full opacity-10"></div>
+            <div class="absolute bottom-0 left-0 w-24 h-24 bg-yellow-500 rounded-tr-full opacity-10"></div>
+
+            <div class="relative z-10">
+                <h4 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    <i class="fas fa-shield-alt text-yellow-400"></i> Admin Panel
+                </h4>
+                <p class="text-slate-300 text-sm mb-6 leading-relaxed">
+                    Bienvenido al centro de control. Supervisa las métricas clave y mantén el orden en la biblioteca.
+                </p>
+                
+                <div class="bg-white/10 rounded-xl p-4 mb-4 backdrop-blur-sm border border-white/5">
+                    <h5 class="text-xs font-bold text-yellow-400 uppercase tracking-widest mb-2">Recordatorios</h5>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-green-400 mt-0.5"></i>
+                            <span class="text-slate-200 text-xs">Revisar devoluciones pendientes.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-blue-400 mt-0.5"></i>
+                            <span class="text-slate-200 text-xs">Actualizar stock de balones.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="relative z-10 mt-6 pt-6 border-t border-white/10">
+                <a href="{% url 'inicio' %}" class="block w-full py-3 bg-blue-600 hover:bg-blue-500 rounded-xl text-center font-bold text-sm transition shadow-lg">
+                    Ver como Usuario <i class="fas fa-external-link-alt ml-2"></i>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
